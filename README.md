@@ -10,10 +10,10 @@ cd devops-ci-cd-project
 bash scripts/setup.sh
 
 ## For Windows
-# First run cmd on windows powershell (run as a administrator)
+### First run cmd on windows powershell (run as a administrator)
 Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# type A and Enter
+### type A and Enter
 
-# Now run cmd (not in powershell)
+### Now run cmd (not in powershell)
 .\scripts\setup.ps1 
