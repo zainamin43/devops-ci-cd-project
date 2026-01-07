@@ -1,0 +1,40 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Network Check') {
+            steps {
+                sh '''
+                echo "Checking internet connectivity..."
+                ping -c 2 google.com > /dev/null 2>&1 || {
+                    echo "❌ ERROR: Internet connection not available."
+                    echo "👉 Please check network/DNS/proxy settings."
+                    exit 1
+                }
+                echo "✅ Internet connection is OK"
+                '''
+            }
+        }
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/zainamin43/devops-ci-cd-project.git'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh 'docker build -t devops-app -f docker/Dockerfile .'
+            }
+        }
+
+        stage('Run Container') {
+            steps {
+                sh '''
+                docker rm -f devops-container || true
+                docker run -d -p 5000:5000 --name devops-container devops-app
+                '''
+            }
+        }
+    }
+}
